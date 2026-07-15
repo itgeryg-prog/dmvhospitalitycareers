@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMV Hospitality Careers | Hospitality Staffing & Recruiting</title>
+  <meta name="description" content="DMV Hospitality Careers connects qualified hospitality professionals with hotel employers across Maryland, Washington, D.C., and Virginia." />
+  <meta property="og:title" content="DMV Hospitality Careers" />
+  <meta property="og:description" content="Connecting Talent With Opportunities across the DMV hospitality industry." />
+  <meta property="og:image" content="dmv-hospitality-logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="dmv-hospitality-logo.jpg" />
+
+  <style>
+    :root{
+      --navy:#0b2b55;
+      --navy-2:#071a33;
+      --blue:#143e73;
+      --gold:#c79a36;
+      --gold-2:#e0b85a;
+      --cream:#f8f5ee;
+      --paper:#ffffff;
+      --ink:#172231;
+      --muted:#667085;
+      --line:#e6e8ec;
+      --shadow:0 18px 45px rgba(11,43,85,.12);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:#fff;
+      line-height:1.6;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .eyebrow{
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:.78rem;
+      font-weight:800;
+    }
+    h1,h2,h3{line-height:1.15}
+    h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin:8px 0 14px}
+    section{padding:78px 0}
+    .muted{color:var(--muted)}
+    .section-head{text-align:center;max-width:780px;margin:0 auto 42px}
+    .section-head p{color:var(--muted);margin:0 auto}
+
+    .topbar{
+      background:var(--navy-2);
+      color:#dce6f2;
+      font-size:.9rem;
+    }
+    .topbar-inner{
+      min-height:38px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+    .topbar a{color:#fff}
+    .topbar-links{display:flex;gap:18px;flex-wrap:wrap}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(255,255,255,.97);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(10px);
+    }
+    .nav{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--navy);
+      font-weight:800;
+    }
+    .brand img{
+      width:58px;
+      height:58px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid var(--gold);
+      box-shadow:0 6px 16px rgba(0,0,0,.09);
+    }
+    .brand span{font-size:1.02rem}
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:22px;
+    }
+    .nav-links a{
+      color:var(--navy);
+      font-weight:700;
+      font-size:.95rem;
+    }
+    .nav-links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .language{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:9px 12px;
+      color:var(--navy);
+      font-weight:700;
+      cursor:pointer;
+    }
+    .menu-btn{
+      display:none;
+      border:0;
+      background:var(--navy);
+      color:#fff;
+      border-radius:10px;
+      padding:10px 13px;
+      cursor:pointer;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:13px 21px;
+      border-radius:9px;
+      font-weight:800;
+      border:0;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),var(--gold-2));
+      color:var(--navy-2);
+      box-shadow:0 10px 24px rgba(199,154,54,.28);
+    }
+    .btn-secondary{
+      border:2px solid #fff;
+      color:#fff;
+      background:transparent;
+    }
+    .btn-navy{background:var(--navy);color:#fff}
+    .btn-light{background:#fff;color:var(--navy)}
+
+    .hero{
+      overflow:hidden;
+      position:relative;
+      color:#fff;
+      padding:98px 0 88px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(224,184,90,.28), transparent 28%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,.08), transparent 34%),
+        linear-gradient(118deg,var(--navy-2),var(--navy) 58%,var(--blue));
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-120px;
+      bottom:-150px;
+      width:520px;
+      height:520px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.02);
+    }
+    .hero-grid{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:1.14fr .86fr;
+      align-items:center;
+      gap:52px;
+    }
+    h1{
+      font-size:clamp(2.6rem,6vw,5rem);
+      margin:12px 0 20px;
+      max-width:760px;
+    }
+    .hero-copy{
+      font-size:1.13rem;
+      color:#e9eff7;
+      max-width:690px;
+    }
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .trust-row{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-top:32px;
+      color:#dce6f2;
+      font-size:.94rem;
+    }
+    .trust-row span:before{content:"✓";color:var(--gold-2);font-weight:900;margin-right:7px}
+    .hero-card{
+      background:rgba(255,255,255,.98);
+      color:var(--ink);
+      border-radius:24px;
+      padding:26px;
+      box-shadow:0 25px 65px rgba(0,0,0,.28);
+      border:1px solid rgba(255,255,255,.55);
+    }
+    .hero-card img{
+      width:100%;
+      max-height:300px;
+      object-fit:cover;
+      border-radius:16px;
+    }
+    .hero-card h3{color:var(--navy);font-size:1.45rem;margin:20px 0 8px}
+    .mini-stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .mini-stat{
+      background:var(--cream);
+      border-radius:12px;
+      padding:14px;
+    }
+    .mini-stat strong{display:block;color:var(--navy);font-size:1.08rem}
+
+    .quick-actions{
+      margin-top:-34px;
+      position:relative;
+      z-index:5;
+    }
+    .quick-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+    .quick-card{
+      background:#fff;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:23px;
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:center;
+      border:1px solid var(--line);
+    }
+    .quick-card h3{color:var(--navy);margin:0 0 5px}
+    .quick-card p{margin:0;color:var(--muted)}
+
+    .jobs-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .job-card{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:25px;
+      background:#fff;
+      box-shadow:0 10px 28px rgba(11,43,85,.07);
+      transition:.22s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .job-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .job-card:after{
+      content:"";
+      position:absolute;
+      width:70px;height:70px;border-radius:50%;
+      background:rgba(199,154,54,.10);
+      right:-20px;top:-20px;
+    }
+    .job-icon{
+      width:52px;height:52px;border-radius:14px;
+      display:grid;place-items:center;
+      background:var(--cream);
+      font-size:24px;
+      margin-bottom:16px;
+    }
+    .job-card h3{color:var(--navy);margin:0 0 8px}
+    .job-card p{color:var(--muted);margin:0 0 16px}
+    .text-link{color:var(--gold);font-weight:800}
+
+    .about{background:var(--cream)}
+    .about-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      align-items:center;
+      gap:52px;
+    }
+    .about-image{
+      background:#fff;
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .about-image img{width:100%;border-radius:17px}
+    .checks{list-style:none;padding:0;margin:22px 0}
+    .checks li{margin:12px 0}
+    .checks li:before{
+      content:"✓";
+      display:inline-grid;
+      place-items:center;
+      width:24px;height:24px;border-radius:50%;
+      background:rgba(199,154,54,.18);
+      color:#9c6c0c;
+      font-weight:900;
+      margin-right:10px;
+    }
+
+    .employer-band{
+      background:linear-gradient(120deg,var(--navy),var(--blue));
+      color:#fff;
+      border-radius:25px;
+      padding:42px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:38px;
+      align-items:center;
+      box-shadow:0 22px 50px rgba(11,43,85,.20);
+    }
+    .employer-band h2{color:#fff;margin-top:8px}
+    .employer-band p{color:#e3ebf4}
+    .employer-benefits{
+      display:grid;
+      gap:12px;
+    }
+    .employer-benefits div{
+      padding:13px 15px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      border-radius:11px;
+    }
+
+    .locations{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;
+    }
+    .location-pill{
+      padding:11px 17px;
+      border-radius:999px;
+      color:var(--navy);
+      background:#eef3f8;
+      font-weight:800;
+      border:1px solid #dce4ed;
+    }
+
+    .forms-section{background:#f5f7fa}
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+    .tab-btn{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:11px 17px;
+      background:#fff;
+      color:var(--navy);
+      font-weight:800;
+      cursor:pointer;
+    }
+    .tab-btn.active{background:var(--navy);color:#fff}
+    .form-panel{display:none}
+    .form-panel.active{display:block}
+    .form-card{
+      max-width:940px;
+      margin:auto;
+      background:#fff;
+      border-radius:22px;
+      padding:32px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+    }
+    .form-card h3{color:var(--navy);font-size:1.6rem;margin-top:0}
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-weight:800;color:var(--navy);font-size:.92rem}
+    input,select,textarea{
+      width:100%;
+      border:1px solid #cfd5dd;
+      border-radius:10px;
+      padding:12px 13px;
+      background:#fff;
+      color:var(--ink);
+    }
+    textarea{min-height:125px;resize:vertical}
+    input:focus,select:focus,textarea:focus{
+      outline:3px solid rgba(199,154,54,.18);
+      border-color:var(--gold);
+    }
+    .form-note{font-size:.86rem;color:var(--muted)}
+
+    .faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
+    .faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+    .faq-question{
+      width:100%;
+      border:0;
+      background:#fff;
+      color:var(--navy);
+      font-weight:800;
+      text-align:left;
+      padding:18px 20px;
+      display:flex;
+      justify-content:space-between;
+      cursor:pointer;
+    }
+    .faq-answer{display:none;padding:0 20px 18px;color:var(--muted)}
+    .faq-item.open .faq-answer{display:block}
+    .faq-item.open .faq-question span{transform:rotate(45deg)}
+
+    .contact-section{
+      color:#fff;
+      background:var(--navy-2);
+    }
+    .contact-section h2{color:#fff}
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:28px;
+    }
+    .contact-card{
+      color:#fff;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.07);
+      border-radius:14px;
+      padding:22px;
+      text-align:center;
+    }
+    .contact-card strong{display:block;color:var(--gold-2);margin-bottom:4px}
+
+    footer{
+      background:#051325;
+      color:#c9d3df;
+      padding:28px 0;
+    }
+    .footer-grid{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+    .footer-brand{display:flex;align-items:center;gap:12px}
+    .footer-brand img{
+      width:50px;height:50px;object-fit:cover;border-radius:50%;
+      border:2px solid var(--gold);
+    }
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .footer-links a{color:#fff}
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:80;
+      background:#25D366;
+      color:#fff;
+      font-weight:800;
+      padding:13px 17px;
+      border-radius:999px;
+      box-shadow:0 12px 28px rgba(0,0,0,.22);
+    }
+
+    [data-lang="es"] .en{display:none}
+    [data-lang="en"] .es{display:none}
+
+    @media(max-width:900px){
+      .hero-grid,.about-grid,.employer-band{grid-template-columns:1fr}
+      .jobs-grid{grid-template-columns:repeat(2,1fr)}
+      .nav-links{
+        position:absolute;
+        top:78px;
+        left:4%;
+        right:4%;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:14px;
+        box-shadow:var(--shadow);
+        padding:16px;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .nav-links.open{display:flex}
+      .menu-btn{display:block}
+      .nav-actions .btn{display:none}
+      .quick-grid,.contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:650px){
+      section{padding:62px 0}
+      .hero{padding:72px 0 70px}
+      .jobs-grid,.form-grid,.mini-stats{grid-template-columns:1fr}
+      .quick-card{flex-direction:column;align-items:flex-start}
+      .form-card{padding:22px}
+      .employer-band{padding:28px}
+      .topbar-inner{justify-content:center;text-align:center}
+      .topbar-links{justify-content:center}
+      .brand span{font-size:.9rem}
+    }
+  </style>
+</head>
+
+<body data-lang="en">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="en">Bilingual support available in English and Spanish</span>
+      <span class="es">Atención bilingüe disponible en inglés y español</span>
+      <div class="topbar-links">
+        <a href="tel:+14433530721">443-353-0721</a>
+        <a href="mailto:dmvhospitalitycareers@gmail.com">dmvhospitalitycareers@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <img src="dmv-hospitality-logo.jpg" alt="DMV Hospitality Careers logo" />
+        <span>DMV Hospitality Careers</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about"><span class="en">About</span><span class="es">Nosotros</span></a>
+        <a href="#jobs"><span class="en">Jobs</span><span class="es">Empleos</span></a>
+        <a href="#employers"><span class="en">Employers</span><span class="es">Hoteles</span></a>
+        <a href="#areas"><span class="en">Service Areas</span><span class="es">Áreas</span></a>
+        <a href="#apply"><span class="en">Apply</span><span class="es">Aplicar</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="language" id="languageBtn" type="button">ES</button>
+        <a class="btn btn-primary" href="#apply"><span class="en">Apply Now</span><span class="es">Aplicar</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow en">Hospitality staffing & recruiting</div>
+          <div class="eyebrow es">Reclutamiento y personal hotelero</div>
+
+          <h1 class="en">Connecting Talent With Opportunities</h1>
+          <h1 class="es">Conectando talento con oportunidades</h1>
+
+          <p class="hero-copy en">
+            We connect reliable hospitality professionals with hotels and employers across Maryland, Washington, D.C., and Virginia.
+          </p>
+          <p class="hero-copy es">
+            Conectamos profesionales confiables de la hospitalidad con hoteles y empleadores en Maryland, Washington, D.C. y Virginia.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apply">
+              <span class="en">Apply for a Job</span><span class="es">Aplicar a un empleo</span>
+            </a>
+            <a class="btn btn-secondary" href="#employers">
+              <span class="en">Request Hotel Staff</span><span class="es">Solicitar personal</span>
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <span class="en">Bilingual support</span><span class="es">Atención bilingüe</span>
+            <span class="en">Hospitality-focused recruiting</span><span class="es">Especialistas en hotelería</span>
+            <span class="en">DMV service area</span><span class="es">Servicio en el DMV</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="dmv-hospitality-logo.jpg" alt="DMV Hospitality Careers" />
+          <h3 class="en">Build your hospitality career with us</h3>
+          <h3 class="es">Construye tu carrera en hotelería con nosotros</h3>
+          <p class="muted en">Housekeeping, Front Desk, Laundry, Maintenance, Supervisors, Night Audit, and more.</p>
+          <p class="muted es">Housekeeping, Front Desk, Laundry, Maintenance, Supervisores, Night Audit y más.</p>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>English / Español</strong><span class="en">Candidate support</span><span class="es">Atención al candidato</span></div>
+            <div class="mini-stat"><strong>DMV Region</strong><span class="en">Local opportunities</span><span class="es">Oportunidades locales</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-actions">
+      <div class="container quick-grid">
+        <div class="quick-card">
+          <div>
+            <h3 class="en">Looking for a hospitality job?</h3>
+            <h3 class="es">¿Buscas empleo en hotelería?</h3>
+            <p class="en">Submit your experience and availability.</p>
+            <p class="es">Envíanos tu experiencia y disponibilidad.</p>
+          </div>
+          <a class="btn btn-navy" href="#apply"><span class="en">Apply</span><span class="es">Aplicar</span></a>
+        </div>
+        <div class="quick-card">
+          <div>
+            <h3 class="en">Need staff for your hotel?</h3>
+            <h3 class="es">¿Necesitas personal para tu hotel?</h3>
+            <p class="en">Tell us the roles, shifts, location, and start date.</p>
+            <p class="es">Indícanos puestos, turnos, ubicación y fecha de inicio.</p>
+          </div>
+          <a class="btn btn-primary" href="#employer-form"><span class="en">Request Staff</span><span class="es">Solicitar personal</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section id="jobs">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow en">Hospitality opportunities</div>
+          <div class="eyebrow es">Oportunidades hoteleras</div>
+          <h2 class="en">Roles we recruit for</h2>
+          <h2 class="es">Puestos que reclutamos</h2>
+          <p class="en">We welcome entry-level and experienced hospitality professionals.</p>
+          <p class="es">Recibimos candidatos con experiencia y también de nivel inicial.</p>
+        </div>
+
+        <div class="jobs-grid">
+          <article class="job-card"><div class="job-icon">🧹</div><h3>Housekeeping</h3><p class="en">Room attendants, housepersons, and public area attendants.</p><p class="es">Room attendants, housepersons y personal de áreas públicas.</p><a class="text-link" href="#apply">Apply →</a></article>
+          <article class="job-card"><div class="job-icon">🛎️</div><h3>Front Desk</h3><p class="en">Guest service, reservations, check-in, and check-out support.</p><p class="es">Servicio al huésped, reservaciones, check-in y check-out.</p><a class="text-link" href="#apply">Apply →</a></article>
+          <article class="job-card"><div class="job-icon">🌙</div><h3>Night Audit</h3><p class="en">Overnight guest service and hotel financial reconciliation.</p><p class="es">Servicio nocturno y conciliación financiera del hotel.</p><a class="text-link" href="#apply">Apply →</a></article>
+          <article class="job-card"><div class="job-icon">🧺</div><h3>Laundry</h3><p class="en">Laundry attendants and linen room support.</p><p class="es">Laundry attendants y apoyo en linen room.</p><a class="text-link" href="#apply">Apply →</a></article>
+          <article class="job-card"><div class="job-icon">🛠️</div><h3>Maintenance</h3><p class="en">General hotel maintenance and property support.</p><p class="es">Mantenimiento general y apoyo a la propiedad.</p><a class="text-link" href="#apply">Apply →</a></article>
+          <article class="job-card"><div class="job-icon">👥</div><h3>Supervisors</h3><p class="en">Housekeeping, front office, and hotel operations leadership.</p><p class="es">Supervisión de housekeeping, front office y operaciones.</p><a class="text-link" href="#apply">Apply →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="dmv-hospitality-logo.jpg" alt="DMV Hospitality Careers brand" />
+        </div>
+        <div>
+          <div class="eyebrow en">About us</div>
+          <div class="eyebrow es">Sobre nosotros</div>
+          <h2 class="en">People-first hospitality recruiting</h2>
+          <h2 class="es">Reclutamiento hotelero enfocado en las personas</h2>
+          <p class="en">
+            Our goal is to help hospitality professionals find meaningful opportunities while helping hotel employers connect with dependable talent.
+          </p>
+          <p class="es">
+            Nuestra meta es ayudar a profesionales de hotelería a encontrar oportunidades y conectar a los hoteles con talento confiable.
+          </p>
+          <ul class="checks">
+            <li class="en">Bilingual English and Spanish communication</li>
+            <li class="es">Comunicación bilingüe en inglés y español</li>
+            <li class="en">Support for entry-level and experienced candidates</li>
+            <li class="es">Apoyo para candidatos principiantes y experimentados</li>
+            <li class="en">Hospitality-focused recruiting and candidate outreach</li>
+            <li class="es">Reclutamiento y búsqueda de candidatos especializados en hotelería</li>
+            <li class="en">Responsive communication with candidates and hotel employers</li>
+            <li class="es">Comunicación rápida con candidatos y hoteles</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="employers">
+      <div class="container">
+        <div class="employer-band">
+          <div>
+            <div class="eyebrow en">For hotel employers</div>
+            <div class="eyebrow es">Para empleadores hoteleros</div>
+            <h2 class="en">Need reliable hospitality staff?</h2>
+            <h2 class="es">¿Necesitas personal hotelero confiable?</h2>
+            <p class="en">
+              Tell us about your staffing needs, including location, roles, shifts, experience requirements, and desired start date.
+            </p>
+            <p class="es">
+              Cuéntanos tus necesidades: ubicación, puestos, turnos, experiencia requerida y fecha de inicio.
+            </p>
+            <a class="btn btn-primary" href="#employer-form"><span class="en">Request Staff</span><span class="es">Solicitar personal</span></a>
+          </div>
+          <div class="employer-benefits">
+            <div class="en">✓ Hospitality-focused candidate network</div>
+            <div class="es">✓ Red de candidatos de hotelería</div>
+            <div class="en">✓ Bilingual candidate communication</div>
+            <div class="es">✓ Comunicación bilingüe con candidatos</div>
+            <div class="en">✓ Support for planned and urgent hiring needs</div>
+            <div class="es">✓ Apoyo para contrataciones planificadas y urgentes</div>
+            <div class="en">✓ Direct and responsive communication</div>
+            <div class="es">✓ Comunicación directa y rápida</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow en">DMV coverage</div>
+          <div class="eyebrow es">Cobertura DMV</div>
+          <h2 class="en">Areas we serve</h2>
+          <h2 class="es">Áreas donde trabajamos</h2>
+        </div>
+        <div class="locations">
+          <span class="location-pill">Baltimore</span>
+          <span class="location-pill">BWI / Glen Burnie</span>
+          <span class="location-pill">Annapolis</span>
+          <span class="location-pill">Bethesda</span>
+          <span class="location-pill">Gaithersburg</span>
+          <span class="location-pill">Washington, D.C.</span>
+          <span class="location-pill">Northern Virginia</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="forms-section" id="apply">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow en">Get started</div>
+          <div class="eyebrow es">Comienza aquí</div>
+          <h2 class="en">Apply or request staff</h2>
+          <h2 class="es">Aplica o solicita personal</h2>
+          <p class="en">Choose the form that matches what you need.</p>
+          <p class="es">Selecciona el formulario que necesitas.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-panel="candidate-panel" type="button"><span class="en">Candidate Application</span><span class="es">Aplicación de candidato</span></button>
+          <button class="tab-btn" data-panel="employer-panel" type="button"><span class="en">Hotel Staffing Request</span><span class="es">Solicitud de personal</span></button>
+          <button class="tab-btn" data-panel="contact-panel" type="button"><span class="en">General Contact</span><span class="es">Contacto general</span></button>
+        </div>
+
+        <div class="form-panel active" id="candidate-panel">
+          <form class="form-card" name="candidate-application" method="POST" data-netlify="true" enctype="multipart/form-data" action="thank-you.html">
+            <input type="hidden" name="form-name" value="candidate-application" />
+            <h3 class="en">Candidate Application</h3>
+            <h3 class="es">Aplicación de candidato</h3>
+            <div class="form-grid">
+              <div class="field"><label>Full name / Nombre completo *</label><input name="full-name" required /></div>
+              <div class="field"><label>Phone / Teléfono *</label><input name="phone" type="tel" required /></div>
+              <div class="field"><label>Email *</label><input name="email" type="email" required /></div>
+              <div class="field"><label>City and state / Ciudad y estado *</label><input name="city-state" required /></div>
+              <div class="field">
+                <label>Position / Puesto *</label>
+                <select name="position" required>
+                  <option value="">Select / Seleccione</option>
+                  <option>Housekeeping</option><option>Front Desk</option><option>Night Audit</option>
+                  <option>Laundry</option><option>Maintenance</option><option>Supervisor</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Experience / Experiencia</label>
+                <select name="experience">
+                  <option>Less than 1 year / Menos de 1 año</option>
+                  <option>1–2 years / años</option>
+                  <option>3–5 years / años</option>
+                  <option>5+ years / años</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Preferred shift / Turno preferido</label>
+                <select name="shift">
+                  <option>Any shift / Cualquier turno</option>
+                  <option>Morning / Mañana</option><option>Evening / Tarde</option>
+                  <option>Overnight / Noche</option><option>Weekends / Fines de semana</option>
+                </select>
+              </div>
+              <div class="field"><label>Resume / Currículum</label><input name="resume" type="file" accept=".pdf,.doc,.docx" /></div>
+              <div class="field full"><label>Experience and availability / Experiencia y disponibilidad</label><textarea name="message"></textarea></div>
+            </div>
+            <button class="btn btn-primary" type="submit"><span class="en">Submit Application</span><span class="es">Enviar aplicación</span></button>
+            <p class="form-note en">Submitting an application does not guarantee employment or placement.</p>
+            <p class="form-note es">Enviar una aplicación no garantiza empleo o colocación.</p>
+          </form>
+        </div>
+
+        <div class="form-panel" id="employer-panel">
+          <form class="form-card" id="employer-form" name="staffing-request" method="POST" data-netlify="true" action="thank-you.html">
+            <input type="hidden" name="form-name" value="staffing-request" />
+            <h3 class="en">Hotel Staffing Request</h3>
+            <h3 class="es">Solicitud de personal hotelero</h3>
+            <div class="form-grid">
+              <div class="field"><label>Hotel or company / Hotel o empresa *</label><input name="company" required /></div>
+              <div class="field"><label>Contact name / Nombre del contacto *</label><input name="contact-name" required /></div>
+              <div class="field"><label>Email *</label><input name="email" type="email" required /></div>
+              <div class="field"><label>Phone / Teléfono *</label><input name="phone" type="tel" required /></div>
+              <div class="field"><label>Property location / Ubicación *</label><input name="property-location" required /></div>
+              <div class="field"><label>Position(s) needed / Puestos requeridos *</label><input name="roles-needed" required /></div>
+              <div class="field"><label>Number of workers / Cantidad</label><input name="headcount" type="number" min="1" /></div>
+              <div class="field"><label>Desired start date / Fecha de inicio</label><input name="start-date" type="date" /></div>
+              <div class="field full"><label>Shift, schedule, experience, and details / Turno, horario, experiencia y detalles</label><textarea name="details"></textarea></div>
+            </div>
+            <button class="btn btn-primary" type="submit"><span class="en">Send Staffing Request</span><span class="es">Enviar solicitud</span></button>
+          </form>
+        </div>
+
+        <div class="form-panel" id="contact-panel">
+          <form class="form-card" name="general-contact" method="POST" data-netlify="true" action="thank-you.html">
+            <input type="hidden" name="form-name" value="general-contact" />
+            <h3 class="en">General Contact</h3>
+            <h3 class="es">Contacto general</h3>
+            <div class="form-grid">
+              <div class="field"><label>Full name / Nombre completo *</label><input name="name" required /></div>
+              <div class="field"><label>Email *</label><input name="email" type="email" required /></div>
+              <div class="field full"><label>How can we help? / ¿Cómo podemos ayudarte? *</label><textarea name="message" required></textarea></div>
+            </div>
+            <button class="btn btn-primary" type="submit"><span class="en">Send Message</span><span class="es">Enviar mensaje</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="en">Frequently asked questions</h2>
+          <h2 class="es">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button"><span class="en">Is there a fee to apply?</span><span class="es">¿Hay algún costo para aplicar?</span><span>+</span></button>
+            <div class="faq-answer"><span class="en">No application fee is listed for candidates. Never send money without verifying the request directly with DMV Hospitality Careers.</span><span class="es">No se indica ningún costo para aplicar. Nunca envíes dinero sin verificar directamente con DMV Hospitality Careers.</span></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button"><span class="en">Does applying guarantee a job?</span><span class="es">¿Aplicar garantiza un empleo?</span><span>+</span></button>
+            <div class="faq-answer"><span class="en">No. Applications are reviewed based on availability, location, experience, employer requirements, and current opportunities.</span><span class="es">No. Las aplicaciones dependen de disponibilidad, ubicación, experiencia, requisitos del empleador y oportunidades actuales.</span></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button"><span class="en">Can hotels request multiple workers?</span><span class="es">¿Los hoteles pueden solicitar varios trabajadores?</span><span>+</span></button>
+            <div class="faq-answer"><span class="en">Yes. Include the number of workers, positions, shifts, property location, and desired start date in the employer form.</span><span class="es">Sí. Incluye cantidad de trabajadores, puestos, turnos, ubicación y fecha de inicio en el formulario.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow en">Contact us</div>
+          <div class="eyebrow es">Contáctanos</div>
+          <h2 class="en">Connect with DMV Hospitality Careers</h2>
+          <h2 class="es">Conéctate con DMV Hospitality Careers</h2>
+          <p class="en" style="color:#d9e3ef">Reach us by phone, email, or WhatsApp.</p>
+          <p class="es" style="color:#d9e3ef">Contáctanos por teléfono, correo o WhatsApp.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="tel:+14433530721"><strong>Phone / Teléfono</strong>443-353-0721</a>
+          <a class="contact-card" href="mailto:dmvhospitalitycareers@gmail.com"><strong>Email</strong>dmvhospitalitycareers@gmail.com</a>
+          <a class="contact-card" href="https://wa.me/14433530721?text=Hello%20DMV%20Hospitality%20Careers" target="_blank" rel="noopener"><strong>WhatsApp</strong><span class="en">Send us a message</span><span class="es">Envíanos un mensaje</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="dmv-hospitality-logo.jpg" alt="DMV Hospitality Careers" />
+        <div><strong>DMV Hospitality Careers</strong><br><small>Connecting Talent With Opportunities</small></div>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="#apply">Apply</a>
+        <a href="#employers">Request Staff</a>
+      </div>
+      <small>© <span id="year"></span> DMV Hospitality Careers</small>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/14433530721?text=Hello%20DMV%20Hospitality%20Careers" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const body = document.body;
+    const languageBtn = document.getElementById('languageBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    languageBtn.addEventListener('click', () => {
+      const current = body.getAttribute('data-lang');
+      const next = current === 'en' ? 'es' : 'en';
+      body.setAttribute('data-lang', next);
+      languageBtn.textContent = next === 'en' ? 'ES' : 'EN';
+      document.documentElement.lang = next;
+    });
+
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(button.dataset.panel).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => button.parentElement.classList.toggle('open'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
